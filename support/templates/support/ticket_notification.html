@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>New Support Ticket</title>
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+        <h2 style="color: #2c3e50;">New Support Ticket Created</h2>
+        
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <strong>Ticket ID:</strong> {{ ticket.id }}<br>
+            <strong>Subject:</strong> {{ ticket.subject }}<br>
+            <strong>Priority:</strong> {{ ticket.get_priority_display }}<br>
+            <strong>Category:</strong> {{ ticket.get_category_display }}<br>
+            <strong>User:</strong> {{ user.email }}<br>
+            <strong>Created:</strong> {{ ticket.created_at|date:"Y-m-d H:i:s" }}
+        </div>
+        
+        <h3>Description:</h3>
+        <div style="background: #fff; border-left: 4px solid #3498db; padding: 15px; margin: 10px 0;">
+            {{ ticket.description|linebreaks }}
+        </div>
+        
+        <div style="margin: 30px 0; text-align: center;">
+            <a href="{{ admin_url }}" style="background: #3498db; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; display: inline-block;">View Ticket</a>
+        </div>
+        
+        <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
+        <p style="color: #666; font-size: 12px; text-align: center;">
+            File Converter Support System
+        </p>
+    </div>
+</body>
+</html>

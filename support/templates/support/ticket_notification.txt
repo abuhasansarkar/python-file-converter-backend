@@ -1,0 +1,17 @@
+New Support Ticket Created
+
+Ticket ID: {{ ticket.id }}
+Subject: {{ ticket.subject }}
+Priority: {{ ticket.get_priority_display }}
+Category: {{ ticket.get_category_display }}
+User: {{ user.email }}
+Created: {{ ticket.created_at|date:"Y-m-d H:i:s" }}
+
+Description:
+{{ ticket.description }}
+
+View and respond to this ticket in the admin panel:
+{{ admin_url }}
+
+---
+File Converter Support System

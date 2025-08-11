@@ -1,0 +1,35 @@
+﻿asgiref==3.9.1
+Django==5.0.7
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.3.1
+django-ratelimit==4.1.0
+# PostgreSQL driver - pre-release has Python 3.13 support
+psycopg2-binary==2.9.10
+python-dotenv==1.0.1
+sqlparse==0.5.3
+tzdata==2025.2
+
+# File processing
+PyPDF2==3.0.1
+pandas==2.2.3
+openpyxl==3.1.5
+# python-magic==0.4.27  # Removed due to Windows libmagic dependency issues
+
+# Async processing
+celery==5.4.0
+redis==5.2.0
+
+# Payment processing
+stripe==11.1.0
+
+# API Documentation and Advanced Features
+drf-yasg==1.21.8
+django-filter==24.3
+django-cors-headers==4.6.0
+
+# External integrations
+requests==2.32.3
+requests-oauthlib==2.0.0
+
+# Batch processing and utilities
+django-extensions==3.2.3
