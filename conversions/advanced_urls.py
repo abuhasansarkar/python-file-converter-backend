@@ -1,8 +1,13 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from drf_yasg.views import get_schema_view
-from drf_yasg import openapi
-from rest_framework import permissions
+DRF_YASG_AVAILABLE = False
+try:
+    from drf_yasg.views import get_schema_view  # type: ignore # noqa
+    from drf_yasg import openapi  # type: ignore # noqa
+    from rest_framework import permissions
+    DRF_YASG_AVAILABLE = True
+except Exception:
+    DRF_YASG_AVAILABLE = False
 
 from .views import (
     FileUploadView, ConversionDetailView, ConversionStatusView,
@@ -17,7 +22,7 @@ from .advanced_views import (
 )
 
 # API Documentation Schema
-schema_view = get_schema_view(
+schema_view = DRF_YASG_AVAILABLE and get_schema_view(
     openapi.Info(
         title="File Converter API",
         default_version='v1',
@@ -55,17 +60,22 @@ router = DefaultRouter()
 router.register(r'batch-operations', BatchOperationViewSet, basename='batch-operations')
 router.register(r'templates', ConversionTemplateViewSet, basename='templates')
 
-urlpatterns = [
-    # API Documentation
-    path('docs/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
-    path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
-    path('docs/json/', schema_view.without_ui(cache_timeout=0), name='schema-json'),
-    
+urlpatterns = []
+
+if DRF_YASG_AVAILABLE:
+    urlpatterns += [
+        path('docs/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
+        path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
+        path('docs/json/', schema_view.without_ui(cache_timeout=0), name='schema-json'),
+    ]
+
+urlpatterns += [
+    # API Endpoints
     # File upload and conversion
     path('upload/', FileUploadView.as_view(), name='file-upload'),
-    path('conversions/<uuid:id>/', ConversionDetailView.as_view(), name='conversion-detail'),
-    path('conversions/<uuid:id>/status/', ConversionStatusView.as_view(), name='conversion-status'),
-    path('conversions/<uuid:id>/download/', ConversionDownloadView.as_view(), name='conversion-download'),
+    path('conversions/<int:id>/', ConversionDetailView.as_view(), name='conversion-detail'),
+    path('conversions/<int:id>/status/', ConversionStatusView.as_view(), name='conversion-status'),
+    path('conversions/<int:id>/download/', ConversionDownloadView.as_view(), name='conversion-download'),
     
     # Enhanced list views with pagination and filtering
     path('conversions/', EnhancedConversionListView.as_view(), name='conversion-list'),

@@ -23,7 +23,7 @@ def expire_trials():
     expired_trial_users = User.objects.filter(
         trial_end__lt=now,
         tier__in=['pro', 'enterprise'],
-        subscription_status__isnull=True  # No active subscription
+        subscription_status='free'  # No active subscription
     )
     
     expired_count = 0
@@ -89,7 +89,7 @@ def send_trial_expiration_warnings():
     users_to_warn = User.objects.filter(
         trial_end__date=warning_date.date(),
         trial_end__gte=timezone.now(),
-        subscription_status__isnull=True  # No active subscription
+        subscription_status='free'  # No active subscription
     )
     
     warned_count = 0

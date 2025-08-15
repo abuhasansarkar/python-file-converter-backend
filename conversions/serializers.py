@@ -174,7 +174,7 @@ class ExternalIntegrationSerializer(serializers.ModelSerializer):
 
 class QuickBooksExportSerializer(serializers.Serializer):
     """Serializer for QuickBooks export request"""
-    conversion_id = serializers.UUIDField()
+    conversion_id = serializers.IntegerField()
     quickbooks_token = serializers.CharField(max_length=1000)
     company_id = serializers.CharField(max_length=100, required=False)
     export_type = serializers.ChoiceField(
@@ -185,7 +185,7 @@ class QuickBooksExportSerializer(serializers.Serializer):
 
 class XeroExportSerializer(serializers.Serializer):
     """Serializer for Xero export request"""
-    conversion_id = serializers.UUIDField()
+    conversion_id = serializers.IntegerField()
     xero_token = serializers.CharField(max_length=1000)
     tenant_id = serializers.CharField(max_length=100, required=False)
     export_type = serializers.ChoiceField(

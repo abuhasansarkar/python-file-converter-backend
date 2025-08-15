@@ -49,6 +49,7 @@ class User(AbstractBaseUser, PermissionsMixin):
 	stripe_subscription_id = models.CharField(max_length=255, blank=True, null=True)
 	SUBSCRIPTION_STATUS_CHOICES = [
 		('active', 'Active'),
+		('trialing', 'Trialing'),
 		('canceled', 'Canceled'),
 		('past_due', 'Past Due'),
 		('unpaid', 'Unpaid'),

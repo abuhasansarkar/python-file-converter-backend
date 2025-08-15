@@ -5,6 +5,7 @@ import stripe
 import logging
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.utils import timezone
 from .models import SubscriptionPlan, StripeEvent, UserSubscription, RefundRequest
 
 User = get_user_model()
@@ -174,7 +175,7 @@ class StripeService:
             # Reset user to free tier
             user.tier = 'free'
             user.daily_page_limit = 50
-            user.subscription_status = 'cancelled'
+            user.subscription_status = 'canceled'
             user.stripe_subscription_id = None
             user.save()
             
@@ -184,7 +185,7 @@ class StripeService:
             ).first()
             
             if user_subscription:
-                user_subscription.status = 'cancelled'
+                user_subscription.status = 'canceled'
                 user_subscription.cancelled_at = timezone.now()
                 user_subscription.save()
             

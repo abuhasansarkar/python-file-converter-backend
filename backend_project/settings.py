@@ -60,6 +60,12 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # Custom security middleware
+    'support.middleware.SecurityHeadersMiddleware',
+    'support.middleware.RateLimitMiddleware',
+    'support.middleware.SecurityLoggingMiddleware',
+    'support.middleware.HTTPSRedirectMiddleware',
+    'support.middleware.CORSMiddleware',
 ]
 
 ROOT_URLCONF = 'backend_project.urls'
@@ -329,6 +335,13 @@ CSRF_COOKIE_SAMESITE = 'Strict'
 # Admin email for security reports
 ADMIN_EMAIL = os.getenv('ADMIN_EMAIL', 'admin@example.com')
 SUPPORT_EMAIL = os.getenv('SUPPORT_EMAIL', 'support@example.com')
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'no-reply@example.com')
+EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend' if DEBUG else 'django.core.mail.backends.smtp.EmailBackend')
+EMAIL_HOST = os.getenv('EMAIL_HOST', '')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587')) if not DEBUG else 1025
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', '1') == '1'
 
 # Frontend URL for email templates
 FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:3000')

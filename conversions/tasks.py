@@ -239,42 +239,32 @@ def process_batch_conversion(batch_id):
         for batch_file in batch.files.all():
             try:
                 if batch_file.conversion:
-                    # Process the individual conversion
-                    conversion_result = process_conversion(str(batch_file.conversion.id))
-                    if conversion_result == 'completed':
-                        completed_count += 1
-                    else:
+                    # Queue each conversion asynchronously
+                    try:
+                        process_conversion.delay(str(batch_file.conversion.id))
+                    except Exception as e:
                         failed_count += 1
-                        error_messages.append(f"Failed to convert {batch_file.original_name}")
+                        error_messages.append(f"Failed to queue {batch_file.original_name}: {str(e)}")
                 else:
                     failed_count += 1
                     error_messages.append(f"No conversion found for {batch_file.original_name}")
-                    
             except Exception as e:
                 failed_count += 1
                 error_messages.append(f"Error processing {batch_file.original_name}: {str(e)}")
         
-        # Update batch status
+        # Update batch status (remain processing; workers will update conversions)
         batch.completed_files = completed_count
         batch.failed_files = failed_count
         batch.error_messages = error_messages
         batch.processing_time_seconds = time.time() - start_time
-        batch.completed_at = timezone.now()
-        
-        if failed_count == 0:
-            batch.status = 'completed'
-        elif completed_count > 0:
-            batch.status = 'partial'
-        else:
-            batch.status = 'failed'
-        
+        batch.status = 'processing'
         batch.save(update_fields=[
             'completed_files', 'failed_files', 'error_messages',
-            'processing_time_seconds', 'completed_at', 'status'
+            'processing_time_seconds', 'status'
         ])
         
-        # Update user analytics
-        update_user_analytics(batch.owner, batch_operations=1)
+        # Update user analytics (count a batch operation initiated)
+        update_user_analytics(batch.owner_id, batch_operations=1)
         
         return batch.status
         

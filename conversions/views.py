@@ -145,7 +145,7 @@ class UserFilesView(generics.ListAPIView):
     permission_classes = [permissions.IsAuthenticated]
     
     def get_queryset(self):
-        return UploadedFile.objects.filter(owner=self.request.user).order_by('-upload_date')
+        return UploadedFile.objects.filter(owner=self.request.user).order_by('-created_at')
 
 
 class UserConversionsView(generics.ListAPIView):
@@ -154,4 +154,48 @@ class UserConversionsView(generics.ListAPIView):
     permission_classes = [permissions.IsAuthenticated]
     
     def get_queryset(self):
-        return Conversion.objects.filter(source_file__owner=self.request.user).order_by('-created_at')
+        return Conversion.objects.filter(source_file__owner=self.request.user).order_by('-started_at')
+
+
+class LegacyConversionDetailView(generics.RetrieveAPIView):
+    """Back-compat detail view that accepts conversion_id in the URL"""
+    serializer_class = ConversionSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    lookup_field = 'id'
+    lookup_url_kwarg = 'conversion_id'
+
+    def get_queryset(self):
+        return Conversion.objects.filter(source_file__owner=self.request.user)
+
+
+class LegacyConversionDownloadView(APIView):
+    """Back-compat download view that accepts conversion_id in the URL"""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request, conversion_id):
+        conversion = get_object_or_404(
+            Conversion.objects.filter(source_file__owner=request.user),
+            id=conversion_id
+        )
+
+        if conversion.status != 'completed' or not conversion.result_file:
+            return Response(
+                {'error': 'Conversion not completed or file not available'},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        try:
+            file_path = conversion.result_file.path
+            if not os.path.exists(file_path):
+                raise Http404("File not found")
+
+            with open(file_path, 'rb') as f:
+                response = HttpResponse(f.read(), content_type='application/octet-stream')
+                response['Content-Disposition'] = f'attachment; filename="{conversion.download_filename}"'
+                return response
+
+        except Exception as e:
+            return Response(
+                {'error': f'Error downloading file: {str(e)}'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )

@@ -261,6 +261,12 @@ class SecurityLog(models.Model):
         ('rate_limit_exceeded', 'Rate Limit Exceeded'),
         ('invalid_token', 'Invalid Token'),
         ('file_upload_blocked', 'File Upload Blocked'),
+        # Additional types referenced in middleware/views
+        ('suspicious_request', 'Suspicious Request'),
+        ('ticket_created', 'Support Ticket Created'),
+        ('feedback_submitted', 'Feedback Submitted'),
+        ('referral_applied', 'Referral Applied'),
+        ('authentication_failed', 'Authentication Failed'),
     ]
     
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)

@@ -1,0 +1,210 @@
+{
+  "info": {
+    "name": "File Converter API (Local)",
+    "_postman_id": "3f2f4a3b-2c49-4b54-a0b0-b3d4c4b1c9aa",
+    "description": "Postman collection to exercise all API endpoints for the File Converter backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{auth_token}}", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000", "type": "string" },
+    { "key": "auth_token", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Auth & Users",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [ {"key": "Content-Type", "value": "application/json"} ],
+            "url": { "raw": "{{base_url}}/api/register/", "host": ["{{base_url}}"], "path": ["api", "register", ""] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"StrongPass123!\",\n  \"name\": \"John Doe\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [ {"key": "Content-Type", "value": "application/json"} ],
+            "url": { "raw": "{{base_url}}/api/login/", "host": ["{{base_url}}"], "path": ["api", "login", ""] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"StrongPass123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Verify Email",
+          "request": {
+            "method": "POST",
+            "header": [ {"key": "Content-Type", "value": "application/json"} ],
+            "url": { "raw": "{{base_url}}/api/verify-email/", "host": ["{{base_url}}"], "path": ["api", "verify-email", ""] },
+            "body": { "mode": "raw", "raw": "{\n  \"token\": \"<verification-token>\"\n}" }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/user/", "host": ["{{base_url}}"], "path": ["api", "user", ""] }
+          }
+        },
+        {
+          "name": "Plans",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/plans/", "host": ["{{base_url}}"], "path": ["api", "plans", ""] }
+          }
+        },
+        {
+          "name": "Create Checkout Session",
+          "request": {
+            "method": "POST",
+            "header": [ {"key": "Content-Type", "value": "application/json"} ],
+            "url": { "raw": "{{base_url}}/api/create-session/", "host": ["{{base_url}}"], "path": ["api", "create-session", ""] },
+            "body": { "mode": "raw", "raw": "{\n  \"plan_id\": \"pro_monthly\"\n}" }
+          }
+        },
+        {
+          "name": "Stripe Webhook (no auth)",
+          "request": {
+            "auth": {"type": "noauth"},
+            "method": "POST",
+            "header": [ {"key": "Content-Type", "value": "application/json"} ],
+            "url": { "raw": "{{base_url}}/api/webhook/", "host": ["{{base_url}}"], "path": ["api", "webhook", ""] },
+            "body": { "mode": "raw", "raw": "{ }" }
+          }
+        },
+        {
+          "name": "Activate Trial",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{base_url}}/api/subscribe/trial/", "host": ["{{base_url}}"], "path": ["api", "subscribe", "trial", ""] }
+          }
+        },
+        {
+          "name": "Refund Request",
+          "request": {
+            "method": "POST",
+            "header": [ {"key": "Content-Type", "value": "application/json"} ],
+            "url": { "raw": "{{base_url}}/api/refund/", "host": ["{{base_url}}"], "path": ["api", "refund", ""] },
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"unsatisfied\",\n  \"charge_id\": \"ch_xxx\"\n}" }
+          }
+        },
+        {
+          "name": "Current Subscription",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/subscription/", "host": ["{{base_url}}"], "path": ["api", "subscription", ""] }
+          }
+        },
+        {
+          "name": "Update Subscription",
+          "request": {
+            "method": "POST",
+            "header": [ {"key": "Content-Type", "value": "application/json"} ],
+            "url": { "raw": "{{base_url}}/api/subscription/update/", "host": ["{{base_url}}"], "path": ["api", "subscription", "update", ""] },
+            "body": { "mode": "raw", "raw": "{\n  \"plan_id\": \"pro_yearly\"\n}" }
+          }
+        },
+        {
+          "name": "Cancel Subscription",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{base_url}}/api/subscription/cancel/", "host": ["{{base_url}}"], "path": ["api", "subscription", "cancel", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Conversions",
+      "item": [
+        {
+          "name": "Upload",
+          "request": {
+            "method": "POST",
+            "header": [ {"key": "Content-Type", "value": "multipart/form-data"} ],
+            "url": { "raw": "{{base_url}}/api/upload/", "host": ["{{base_url}}"], "path": ["api", "upload", ""] },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "" },
+                { "key": "output_format", "type": "text", "value": "pdf" }
+              ]
+            }
+          }
+        },
+        { "name": "List Conversions", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/conversions/", "host": ["{{base_url}}"], "path": ["api", "conversions", ""] } } },
+        { "name": "List Files", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/files/", "host": ["{{base_url}}"], "path": ["api", "files", ""] } } },
+        { "name": "Conversion Detail", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/conversions/1/", "host": ["{{base_url}}"], "path": ["api", "conversions", "1", ""] } } },
+        { "name": "Conversion Status", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/conversions/1/status/", "host": ["{{base_url}}"], "path": ["api", "conversions", "1", "status", ""] } } },
+        { "name": "Download Result", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/conversions/1/download/", "host": ["{{base_url}}"], "path": ["api", "conversions", "1", "download", ""] } } },
+        {
+          "name": "Batch Upload",
+          "request": {
+            "method": "POST",
+            "header": [ {"key": "Content-Type", "value": "multipart/form-data"} ],
+            "url": { "raw": "{{base_url}}/api/batch-upload/", "host": ["{{base_url}}"], "path": ["api", "batch-upload", ""] },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "files", "type": "file", "src": "" },
+                { "key": "output_format", "type": "text", "value": "pdf" }
+              ]
+            }
+          }
+        },
+        { "name": "Analytics", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/analytics/", "host": ["{{base_url}}"], "path": ["api", "analytics", ""] } } },
+        { "name": "Integrate QuickBooks", "request": { "method": "POST", "header": [ {"key": "Content-Type", "value": "application/json"} ], "url": { "raw": "{{base_url}}/api/integrate/quickbooks/", "host": ["{{base_url}}"], "path": ["api", "integrate", "quickbooks", ""] }, "body": { "mode": "raw", "raw": "{\n  \"conversion_id\": 1\n}" } } },
+        { "name": "Integrate Xero", "request": { "method": "POST", "header": [ {"key": "Content-Type", "value": "application/json"} ], "url": { "raw": "{{base_url}}/api/integrate/xero/", "host": ["{{base_url}}"], "path": ["api", "integrate", "xero", ""] }, "body": { "mode": "raw", "raw": "{\n  \"conversion_id\": 1\n}" } } },
+        { "name": "List Integrations", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/integrations/", "host": ["{{base_url}}"], "path": ["api", "integrations", ""] } } },
+        { "name": "Legacy: My Files", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/my-files/", "host": ["{{base_url}}"], "path": ["api", "my-files", ""] } } },
+        { "name": "Legacy: My Conversions", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/my-conversions/", "host": ["{{base_url}}"], "path": ["api", "my-conversions", ""] } } },
+        { "name": "Legacy: Conversion Detail", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/conversion/1/", "host": ["{{base_url}}"], "path": ["api", "conversion", "1", ""] } } },
+        { "name": "Legacy: Download", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/conversion/1/download/", "host": ["{{base_url}}"], "path": ["api", "conversion", "1", "download", ""] } } }
+      ]
+    },
+    {
+      "name": "Support",
+      "item": [
+        { "name": "Tickets: List", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/tickets/", "host": ["{{base_url}}"], "path": ["api", "support", "tickets", ""] } } },
+        { "name": "Tickets: Create", "request": { "method": "POST", "header": [ {"key": "Content-Type", "value": "application/json"} ], "url": { "raw": "{{base_url}}/api/support/tickets/", "host": ["{{base_url}}"], "path": ["api", "support", "tickets", ""] }, "body": { "mode": "raw", "raw": "{\n  \"subject\": \"Help needed\",\n  \"message\": \"Describe your issue here\"\n}" } } },
+        { "name": "Tickets: Retrieve", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/tickets/1/", "host": ["{{base_url}}"], "path": ["api", "support", "tickets", "1", ""] } } },
+        { "name": "Tickets: Update", "request": { "method": "PUT", "header": [ {"key": "Content-Type", "value": "application/json"} ], "url": { "raw": "{{base_url}}/api/support/tickets/1/", "host": ["{{base_url}}"], "path": ["api", "support", "tickets", "1", ""] }, "body": { "mode": "raw", "raw": "{\n  \"subject\": \"Updated\",\n  \"message\": \"Updated details\"\n}" } } },
+        { "name": "Tickets: Delete", "request": { "method": "DELETE", "url": { "raw": "{{base_url}}/api/support/tickets/1/", "host": ["{{base_url}}"], "path": ["api", "support", "tickets", "1", ""] } } },
+        { "name": "Feedback: List", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/feedback/", "host": ["{{base_url}}"], "path": ["api", "support", "feedback", ""] } } },
+        { "name": "Feedback: Create", "request": { "method": "POST", "header": [ {"key": "Content-Type", "value": "application/json"} ], "url": { "raw": "{{base_url}}/api/support/feedback/", "host": ["{{base_url}}"], "path": ["api", "support", "feedback", ""] }, "body": { "mode": "raw", "raw": "{\n  \"rating\": 5,\n  \"comments\": \"Great!\"\n}" } } },
+        { "name": "Feedback: Retrieve", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/feedback/1/", "host": ["{{base_url}}"], "path": ["api", "support", "feedback", "1", ""] } } },
+        { "name": "Feedback: Update", "request": { "method": "PUT", "header": [ {"key": "Content-Type", "value": "application/json"} ], "url": { "raw": "{{base_url}}/api/support/feedback/1/", "host": ["{{base_url}}"], "path": ["api", "support", "feedback", "1", ""] }, "body": { "mode": "raw", "raw": "{\n  \"rating\": 4,\n  \"comments\": \"Good\"\n}" } } },
+        { "name": "Feedback: Delete", "request": { "method": "DELETE", "url": { "raw": "{{base_url}}/api/support/feedback/1/", "host": ["{{base_url}}"], "path": ["api", "support", "feedback", "1", ""] } } },
+        { "name": "FAQs: List", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/faqs/", "host": ["{{base_url}}"], "path": ["api", "support", "faqs", ""] } } },
+        { "name": "FAQs: Detail (UUID)", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/faqs/00000000-0000-0000-0000-000000000000/", "host": ["{{base_url}}"], "path": ["api", "support", "faqs", "00000000-0000-0000-0000-000000000000", ""] } } },
+        { "name": "Referral: Code", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/referral/code/", "host": ["{{base_url}}"], "path": ["api", "support", "referral", "code", ""] } } },
+        { "name": "Referral: Apply", "request": { "method": "POST", "header": [ {"key": "Content-Type", "value": "application/json"} ], "url": { "raw": "{{base_url}}/api/support/referral/apply/", "host": ["{{base_url}}"], "path": ["api", "support", "referral", "apply", ""] }, "body": { "mode": "raw", "raw": "{\n  \"code\": \"ABC123\"\n}" } } },
+        { "name": "Referral: Usages", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/referral/usages/", "host": ["{{base_url}}"], "path": ["api", "support", "referral", "usages", ""] } } },
+        { "name": "Analytics: Support", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/analytics/support/", "host": ["{{base_url}}"], "path": ["api", "support", "analytics", "support", ""] } } },
+        { "name": "Analytics: Feedback", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/analytics/feedback/", "host": ["{{base_url}}"], "path": ["api", "support", "analytics", "feedback", ""] } } },
+        { "name": "Security Logs", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/security-logs/", "host": ["{{base_url}}"], "path": ["api", "support", "security-logs", ""] } } },
+        { "name": "System Status", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/support/status/", "host": ["{{base_url}}"], "path": ["api", "support", "status", ""] } } }
+      ]
+    },
+    {
+      "name": "Docs",
+      "item": [
+        { "name": "Swagger UI", "request": { "auth": {"type": "noauth"}, "method": "GET", "url": { "raw": "{{base_url}}/api/docs/", "host": ["{{base_url}}"], "path": ["api", "docs", ""] } } },
+        { "name": "ReDoc", "request": { "auth": {"type": "noauth"}, "method": "GET", "url": { "raw": "{{base_url}}/api/redoc/", "host": ["{{base_url}}"], "path": ["api", "redoc", ""] } } },
+        { "name": "OpenAPI JSON", "request": { "auth": {"type": "noauth"}, "method": "GET", "url": { "raw": "{{base_url}}/api/docs/json/", "host": ["{{base_url}}"], "path": ["api", "docs", "json", ""] } } }
+      ]
+    }
+  ]
+}

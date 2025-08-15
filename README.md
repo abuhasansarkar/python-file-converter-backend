@@ -37,6 +37,7 @@ pip install -r requirements.txt  # (generate if needed: pip freeze > requirement
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
+celery -A backend_project worker -l info  # optional: run background tasks
 ```
 
 ## Apps / Models

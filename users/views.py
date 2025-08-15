@@ -364,7 +364,7 @@ class CancelSubscriptionView(APIView):
 			)
 			
 			return Response({
-				'message': 'Subscription cancelled successfully',
+				'message': 'Subscription canceled successfully',
 				'cancel_at_period_end': at_period_end,
 				'current_period_end': user.subscription_current_period_end
 			})

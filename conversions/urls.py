@@ -56,9 +56,9 @@ router.register(r'templates', advanced_views.ConversionTemplateViewSet, basename
 urlpatterns = [
     # File upload and conversion
     path('upload/', views.FileUploadView.as_view(), name='file-upload'),
-    path('conversions/<uuid:id>/', views.ConversionDetailView.as_view(), name='conversion-detail'),
-    path('conversions/<uuid:id>/status/', views.ConversionStatusView.as_view(), name='conversion-status'),
-    path('conversions/<uuid:id>/download/', views.ConversionDownloadView.as_view(), name='conversion-download'),
+    path('conversions/<int:id>/', views.ConversionDetailView.as_view(), name='conversion-detail'),
+    path('conversions/<int:id>/status/', views.ConversionStatusView.as_view(), name='conversion-status'),
+    path('conversions/<int:id>/download/', views.ConversionDownloadView.as_view(), name='conversion-download'),
     
     # Enhanced list views with pagination and filtering
     path('conversions/', advanced_views.EnhancedConversionListView.as_view(), name='conversion-list'),
@@ -67,8 +67,8 @@ urlpatterns = [
     # Legacy endpoints (for backward compatibility)
     path('my-files/', views.UserFilesView.as_view(), name='user-files'),
     path('my-conversions/', views.UserConversionsView.as_view(), name='user-conversions'),
-    path('conversion/<uuid:conversion_id>/', views.ConversionDetailView.as_view(), name='conversion-detail-legacy'),
-    path('conversion/<uuid:conversion_id>/download/', views.ConversionDownloadView.as_view(), name='download-converted-legacy'),
+    path('conversion/<int:conversion_id>/', views.LegacyConversionDetailView.as_view(), name='conversion-detail-legacy'),
+    path('conversion/<int:conversion_id>/download/', views.LegacyConversionDownloadView.as_view(), name='download-converted-legacy'),
     
     # Batch operations
     path('batch-upload/', advanced_views.BatchUploadView.as_view(), name='batch-upload'),
